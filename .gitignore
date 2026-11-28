@@ -1,0 +1,12 @@
+# Secretos
+.env
+*.env
+!.env.example
+
+# Documento de trabajo con capturas sin seleccionar (las publicadas están en evidencias/capturas)
+evidencias/*.docx
+
+# Archivos temporales
+~$*
+*.tmp
+*.log

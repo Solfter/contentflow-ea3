@@ -1,0 +1,23 @@
+services:
+  nifi:
+    image: apache/nifi:1.28.1
+    container_name: contentflow-nifi
+    ports:
+      - "127.0.0.1:8443:8443"
+    environment:
+      SINGLE_USER_CREDENTIALS_USERNAME: ${NIFI_USERNAME:-}
+      SINGLE_USER_CREDENTIALS_PASSWORD: ${NIFI_PASSWORD:-}
+      NIFI_WEB_PROXY_HOST: localhost:8443
+    volumes:
+      - nifi_conf:/opt/nifi/nifi-current/conf
+
+  mongosh:
+    image: mongo:8.0
+    profiles: ["herramientas"]
+    entrypoint: mongosh
+    volumes:
+      - ./datos:/datos
+      - ./scripts:/scripts
+
+volumes:
+  nifi_conf:
